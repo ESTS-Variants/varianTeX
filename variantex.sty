@@ -293,10 +293,11 @@
 \newenvironment{example}[1][]{\refstepcounter{example}\begin{quote} \rmfamily}{\begin{flushright}(Example~\theexample)\end{flushright}\end{quote}}
 
 % Unnumbered subdivision headings in the TOC only
-\newcommand{\tocsubheading}[1]{
-    \addtocontents{toc}{
-        \protect\contentsline{chapter}{\normalfont\bfseries #1}{}{}
-    }
+\newcommand{\tocsubheading}[1]{%
+    \clearpage
+    \addtocontents{toc}{%
+        \protect\contentsline{chapter}{\normalfont\bfseries #1}{}{}%
+    }%
 }
 
 %%%% SECTIONOPTIONS
