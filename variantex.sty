@@ -6,6 +6,7 @@
     titlepage=false,
     paper=150mm:220mm,
     twoside=true, 
+    open=right,
     twocolumn=false,
     toc=chapterentryfill,       % for dots: chapterentrydotfill
     parskip=false,              % space between paragraphs. "full" gives more space; "false" uses indentation instead
@@ -23,7 +24,6 @@
     head=21.0pt,
     ]{geometry}
 
-\setlength{\marginparwidth}{1.25cm} % sets up acceptable margin for \todonotes package (see preamble/packages.tex).
 
 %%%% PACKAGES
 
@@ -42,41 +42,30 @@
 \usepackage{subcaption}          % replaces deprecated `subfigure` package
 \usepackage{longtable}          % allows for tables that stretch over multiple pages
 \setlength{\marginparwidth}{2cm}
-\usepackage[textsize=footnotesize]{todonotes} % enables \todo's for editors
 \usepackage{etoolbox}           % supplies commands like \AtBeginEnvironment and \atEndEnvironment
-\usepackage{ifdraft}            % switches on proofreading options in the draft mode
 \usepackage{rotating}           % provides sidewaysfigure environment
-\usepackage{media9}             % allows for video in the pdf
 \usepackage{xurl}               % allows URLs to (line)break ANYWHERE
 \usepackage{multicol}           % allows for multiple columns
 \usepackage{tikz}               % allows for the 'graphics' on the cover page
 \usepackage{scrlayer-scrpage}   % allows for the header/footers
-
 %%%% ENCODING
 
 \usepackage[full]{textcomp}                   % allows \textrightarrow etc.
 
-%%%% LANGUAGES
-
+% LANGUAGES
 \usepackage{fontspec}
 \usepackage{polyglossia}
-\setmainfont{TeX Gyre Pagella}[Ligatures=TeX]
 \setdefaultlanguage{english} % Continue using english for rest of the document
+\setotherlanguages{arabic, french, italian, latin, russian, hungarian, german, turkish}
+\setmainfont{TeX Gyre Pagella}[Ligatures=TeX]
+\newfontfamily\arabicfont[Script=Arabic]{Amiri}
+\newfontfamily\cyrillicfont{CMU Serif}[Script=Cyrillic]
+\newfontfamily\turkishfont{Libertinus Serif}
 
-% TO INCLUDE OTHER LANGUAGES
-% Marking text as written in another language than the default language can be useful, esp. when it comes to LaTeX's automatic end-of-line hyphenation rules. Since syllabification rules are language-specific, marking 'other'-language content as such can help hyphenate words correctly.
-% To incude other languages, uncomment the following command, remove any unwanted languages, and replace them according to your needs. You can then use \textLANGUAGE{} to mark other-lanugage content. For example: \textfrench{merci}, \textitalian{grazie}, and textgerman{danke}.
-
-%\setotherlanguages{french, italian, german}
-
-% TO INCLUDE LANGUAGES WITH DIFFERENT SCRIPTS
-% For text written in other languages that use different scripts, extra steps need to be taken in order for LaTeX to be able to access the right fonts for the characters used. The following code will allow you to cite text in hindi, arabic, and cyrillic scripts (like Russian). More scripts will be added here as use cases arise. Note, however, that BibLaTeX does not support these and will report a 'warning'. So far, I have not yet found a way to resolve this, but the warning seems inconsequential.
-
-%\setotherlanguages{hindi, arabic, russian} 
+% If necessary, the following lets you use \texthindi and \textarabic. Note, however, that BibLaTeX does not support either and will report a 'warning'. I have not yet found a way to resolve this, but so far the warning seems inconsequential.
+%\setotherlanguages{hindi, arabic} 
 %\newfontfamily\hindifont{Noto Sans Devanagari}[Script=Devanagari]
 %\newfontfamily\arabicfont[Script=Arabic]{Amiri}
-%\newfontfamily\cyrillicfont{CMU Serif}[Script=Cyrillic]
-
 
 % biblatex
 \usepackage[
@@ -85,6 +74,10 @@
     natbib=true,
     ]{biblatex-chicago}
 \usepackage{csquotes}
+
+% define bibfile per contribution 
+\newcommand{\currentbibfile}{}
+\newcommand{\bibfile}[1]{\renewcommand{\currentbibfile}{#1}}
 
 % special characters  
 \usepackage{textalpha}                  % allows for greek characters in text 
@@ -174,9 +167,10 @@
 
 % Preface
 \newenvironment{preface}{
+    % start every new paper on an uneven page 
+    \cleardoublepage
     \newrefsection
     \phantomsection
-    \cleardoublepage
     \addcontentsline{toc}{part}{\theshortcontribution}
     % enable running title
     \pagestyle{preface}
@@ -194,10 +188,10 @@
 }
 % Essays
 \newenvironment{paper}{
-    \newrefsection
-    \phantomsection
     % start every new paper on an uneven page 
     \cleardoublepage
+    \newrefsection
+    \phantomsection
     % enable running title
     \pagestyle{paper}
     % change section numbering FROM [\chapter].[\section].[\subsection] TO [\section].[\subsection] ETC.
@@ -234,10 +228,10 @@
 }
 % Reviews
 \newenvironment{review}{
-    \newrefsection
-    \phantomsection
     % start every new paper on an uneven page 
     \cleardoublepage
+    \newrefsection
+    \phantomsection
     % enable running title
     \pagestyle{review}
     % change section numbering FROM [\chapter].[\section].[\subsection] TO [\section].[\subsection] ETC.
@@ -298,6 +292,13 @@
 % Example
 \newcounter{example}[chapter]
 \newenvironment{example}[1][]{\refstepcounter{example}\begin{quote} \rmfamily}{\begin{flushright}(Example~\theexample)\end{flushright}\end{quote}}
+
+% Unnumbered subdivision headings in the TOC only
+\newcommand{\tocsubheading}[1]{
+    \addtocontents{toc}{
+        \protect\contentsline{chapter}{\normalfont\bfseries #1}{}{}
+    }
+}
 
 %%%% SECTIONOPTIONS
 
