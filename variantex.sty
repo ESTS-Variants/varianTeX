@@ -322,10 +322,10 @@
     
 
 % In the "Authors" section, author names are put in the \paragraph{} headings. To reduce the space after these  headings, the default {-1em} has been changed to {-.4em} below.
-\makeatletter
-\renewcommand\paragraph{\@startsection {paragraph}{4}{\z@ }{3.25ex \@plus 1ex \@minus .2ex}{-.4em}{\normalfont \normalsize \bfseries }
-}
-\makeatother
+\RedeclareSectionCommand[
+    beforeskip=3.25ex plus 1ex minus .2ex,
+    afterskip=-.4em
+]{paragraph}
 
 % add the following (uncommented) in environments where you want to count paragraph numbers in the margin
 %    \renewcommand*{\paragraphformat}{%
