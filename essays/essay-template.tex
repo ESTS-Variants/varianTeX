@@ -4,12 +4,6 @@
 \shortcontribution{My Pretty Lorem Ipsum Paper}
 \contributiontype{Essay/Introduction/Vignette}
 
-% To subdivide your \part{} in collections of \chapter{}s in the TOC (but not the text)}:
-%%%% IF this contribution is the first in the collection,
-%%%% THEN uncomment the following command, and replace `heading-name` with the preferred heading name
-%%%% (e.g., Introduction; Vignettes; Essays; Work in Progress; ... )
-%\tocsubheading{heading-name}
-
 \begin{paper}
 \renewcommand*{\pagemark}{}
 
@@ -42,9 +36,9 @@ They say that every paper should have a motto. They are probably wrong.
 
 
 \section{Headings: first level}
-\label{sec:headings}
+\label{essay:sec:headings}
 
-\lipsum[4] See Section \ref{sec:headings}.
+\lipsum[4] See Section \ref{essay:sec:headings}.
 
 \subsection{Headings: second level}
 \lipsum[5]
@@ -59,26 +53,9 @@ They say that every paper should have a motto. They are probably wrong.
 \lipsum[7]
 
 \section*{Examples of citations, figures, tables, references}
-\label{sec:others}
-\lipsum[8] \citep{wiki:xxx} and see \cite{wiki:xxx}.
+\label{essay:sec:others}
+``An interesting quote'', \parencite[1]{wiki:xxx}; see also \textcite[2]{wiki:xxx}.
 
-The documentation for \verb+natbib+ may be found at
-\begin{center}
-  \url{http://mirrors.ctan.org/macros/latex/contrib/natbib/natnotes.pdf}
-\end{center}
-Of note is the command \verb+\citet+, which produces citations
-appropriate for use in inline text.  For example,
-\begin{verbatim}
-   \citet{hasselmo} investigated\dots
-\end{verbatim}
-produces
-\begin{quote}
-  Hasselmo, et al.\ (1995) investigated
-\end{quote}
-
-\begin{center}
-  \url{https://www.ctan.org/pkg/booktabs}
-\end{center}
 Also useful is the \verb+lstlisting+ envrironment, which lets you produce code, like this \verb+bash+ example:
 \begin{lstlisting}[language=bash]
 #some comment about changing directories
@@ -95,19 +72,19 @@ Or even \verb+XML+:
 
 \subsection*{Figures}
 \lipsum[10] 
-See Figure \ref{fig:fig1}. Here is how you add footnotes.\footnote{Sample of the first footnote.}
+See Figure \ref{essay:fig:fig1}. Here is how you add footnotes.\footnote{Sample of the first footnote.}
 \lipsum[11] 
 
 \begin{figure}[H]
   \centering
   \fbox{\rule[-.5cm]{4cm}{4cm} \rule[-.5cm]{4cm}{0cm}}
   \caption{Sample figure caption.}
-  \label{fig:fig1}
+  \label{essay:fig:fig1}
 \end{figure}
 
 \subsection*{Tables}
 \lipsum[12]
-See awesome Table~\ref{tab:table}.
+See awesome Table~\ref{essay:tab:table}.
 
 \begin{table}[H]
  \caption{Sample table title}
@@ -123,7 +100,7 @@ See awesome Table~\ref{tab:table}.
     Soma     & Cell body       & up to $10^6$  \\
     \bottomrule
   \end{tabular}
-  \label{tab:table}
+  \label{essay:tab:table}
 \end{table}
 
 \subsection*{Lists}
