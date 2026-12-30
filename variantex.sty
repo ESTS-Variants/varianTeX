@@ -292,13 +292,19 @@
 \newcounter{example}[chapter]
 \newenvironment{example}[1][]{\refstepcounter{example}\begin{quote} \rmfamily}{\begin{flushright}(Example~\theexample)\end{flushright}\end{quote}}
 
-% Unnumbered subdivision headings in the TOC only
-\newcommand{\tocsubheading}[1]{%
-    \clearpage
-    \addtocontents{toc}{%
-        \protect\contentsline{chapter}{\normalfont\bfseries #1}{}{}%
+% Add an unnumbered, bold heading to the TOC only,
+% preserving its order relative to included files.
+\makeatletter
+\newcommand{\tocsection}[1]{%
+    \immediate\write\@auxout{%
+        \string\@writefile{toc}{%
+            \string\contentsline{chapter}{%
+                \string\normalfont\string\bfseries\space #1%
+            }{}{}%
+        }%
     }%
 }
+\makeatother
 
 %%%% SECTIONOPTIONS
 
